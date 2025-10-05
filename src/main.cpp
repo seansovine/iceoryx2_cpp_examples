@@ -1,6 +1,16 @@
-#include <iostream>
+#include <iox2/iceoryx2.hpp>
+#include <spdlog/spdlog.h>
+
+constexpr iox::units::Duration CYCLE_TIME = iox::units::Duration::fromSeconds(1);
 
 int main() {
-	std::cout << "Test!" << std::endl;
-	return 0;
+    spdlog::info("Starting iceoryx2 test program!");
+
+    using namespace iox2;
+    set_log_level_from_env_or(LogLevel::Info);
+    auto node = NodeBuilder().create<ServiceType::Ipc>().expect("successful node creation");
+
+	spdlog::info("Successfully initialized iceoryx2 node!");
+
+    return 0;
 }

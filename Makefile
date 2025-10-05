@@ -12,3 +12,6 @@ build:
 
 test:
 	@build/Debug/test
+
+clean:
+	rm -rf build/

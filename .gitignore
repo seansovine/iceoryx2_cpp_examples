@@ -1,1 +1,7 @@
+.cache/
+compile_commands.json
+
 build/
+
+thirdparty/iceoryx/
+thirdparty/iceoryx2-cxx/
