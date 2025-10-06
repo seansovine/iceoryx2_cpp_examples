@@ -1,10 +1,10 @@
 cmake_minimum_required(VERSION 3.26)
 
 project(
-  Iceoryx2Test
+  Iceoryx2Examples
   VERSION 0.0.1
-  DESCRIPTION "Testing use of the iceoryx2 library."
-  LANGUAGES CXX C)
+  DESCRIPTION "Examples for the use of the iceoryx2 library in C++ code."
+  LANGUAGES CXX)
 
 set(C_STANDARD 11)
 set(CXX_STANDARD 23)
@@ -26,13 +26,38 @@ set(ICEORYX2_CPP_INSTALL_DIR "${CMAKE_SOURCE_DIR}/thirdparty/iceoryx2-cxx")
 set(CMAKE_PREFIX_PATH ${ICEORYX_INSTALL_DIR} ${ICEORYX2_CPP_INSTALL_DIR} ${CMAKE_PREFIX_PATH})
 find_package(iceoryx2-cxx REQUIRED)
 
-### Our test programs.
+### Basic test program.
 
 add_executable(test src/main.cpp)
 target_link_libraries(
-	test
-	PUBLIC
-	spdlog
-	# Defined by iceoryx2-cxxTargets.cmake.
-	iceoryx2-cxx::shared-lib-cxx
+    test
+  PUBLIC
+    spdlog
+    # Defined by iceoryx2-cxxTargets.cmake.
+    iceoryx2-cxx::shared-lib-cxx
+)
+
+### Client server example.
+
+include_directories("${CMAKE_SOURCE_DIR}/src")
+
+add_executable(client-server_client src/client-server/client.cpp)
+target_include_directories(
+    client-server_client
+  PRIVATE
+    "${CMAKE_SOURCE_DIR}/thirdparty/subprocess.h"
+)
+target_link_libraries(
+    client-server_client
+  PRIVATE
+    spdlog
+    iceoryx2-cxx::shared-lib-cxx
+)
+
+add_executable(client-server_server src/client-server/server.cpp)
+target_link_libraries(
+    client-server_server
+  PRIVATE
+    spdlog
+    iceoryx2-cxx::shared-lib-cxx
 )

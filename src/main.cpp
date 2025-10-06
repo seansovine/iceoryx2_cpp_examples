@@ -1,3 +1,5 @@
+// Test that we can call iceoryx2 functions, to start.
+
 #include <iox2/iceoryx2.hpp>
 #include <spdlog/spdlog.h>
 
@@ -10,7 +12,7 @@ int main() {
     set_log_level_from_env_or(LogLevel::Info);
     auto node = NodeBuilder().create<ServiceType::Ipc>().expect("successful node creation");
 
-	spdlog::info("Successfully initialized iceoryx2 node!");
+    spdlog::info("Successfully initialized iceoryx2 node!");
 
     return 0;
 }

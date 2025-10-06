@@ -2,3 +2,7 @@
 	path = thirdparty/spdlog
 	url = git@github.com:gabime/spdlog.git
 	branch = v1.x
+[submodule "thirdparty/subprocess.h"]
+	path = thirdparty/subprocess.h
+	url = git@github.com:sheredom/subprocess.h.git
+	branch = master
